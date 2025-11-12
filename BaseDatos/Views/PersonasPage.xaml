@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BaseDatos.Views.PersonasPage"
+             Title="CRUD PERSONA">
+    <VerticalStackLayout Padding="16" Spacing="12">
+
+        <Button Text="➕ Agregar"
+                Clicked="Agregar_Clicked" />
+
+        <!-- “Tabla”: lista con filas y acciones -->
+        <CollectionView x:Name="PersonasList"
+                        SelectionMode="None">
+            <CollectionView.Header>
+                <Grid Padding="8" ColumnDefinitions="60,*,160">
+                    <Label Text="ID" FontAttributes="Bold"/>
+                    <Label Grid.Column="1" Text="Nombre" FontAttributes="Bold"/>
+                    <Label Grid.Column="2" Text="Acciones" FontAttributes="Bold"/>
+                </Grid>
+            </CollectionView.Header>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="8" ColumnDefinitions="60,*,160">
+                        <Label Text="{Binding Id}" VerticalTextAlignment="Center"/>
+                        <Label Grid.Column="1" Text="{Binding Nombre}" VerticalTextAlignment="Center"/>
+
+                        <HorizontalStackLayout Grid.Column="2" Spacing="8" HorizontalOptions="End">
+                            <Button Text="Editar"
+                                    Clicked="Editar_Clicked"
+                                    CommandParameter="{Binding .}" />
+                            <Button Text="Eliminar"
+                                    BackgroundColor="#d9534f"
+                                    TextColor="White"
+                                    Clicked="Eliminar_Clicked"
+                                    CommandParameter="{Binding .}" />
+                        </HorizontalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label x:Name="LblMsg" TextColor="Gray" FontSize="12" />
+    </VerticalStackLayout>
+</ContentPage>
